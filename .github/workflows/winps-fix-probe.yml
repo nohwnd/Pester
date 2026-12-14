@@ -2,6 +2,8 @@ name: winps-psscriptroot-fix-probe
 
 on:
   workflow_dispatch:
+  push:
+    branches: [winps-fix-probe]
 
 jobs:
   probe:
