@@ -1,0 +1,16 @@
+name: winps-psscriptroot-fix-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Pester
+        shell: pwsh
+        run: ./build.ps1 -Clean
+      - name: Probe the candidates under Windows PowerShell 5.1
+        shell: powershell
+        run: ./probe-psscriptroot.ps1
