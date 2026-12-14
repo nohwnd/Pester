@@ -33,6 +33,16 @@ $candidates = [ordered]@{
         . $private:p @d
 '@
 
+    'assign, provider path resolved' = @'
+        foreach ($private:setupFile in $private:setupFiles) {
+            . $private:setupFile
+        }
+        $private:resolved = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($private:p)
+        $PSCommandPath = $private:resolved
+        $PSScriptRoot = [System.IO.Path]::GetDirectoryName($private:resolved)
+        . $private:p @d
+'@
+
     'Set-Variable in the parent scope' = @'
         foreach ($private:setupFile in $private:setupFiles) {
             . $private:setupFile
